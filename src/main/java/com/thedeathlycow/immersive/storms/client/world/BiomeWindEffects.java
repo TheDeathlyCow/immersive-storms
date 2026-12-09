@@ -43,7 +43,7 @@ public class BiomeWindEffects implements ISClientTickEvents.EndLevel {
         }
 
         final Minecraft gameClient = Minecraft.getInstance();
-        final Camera camera = gameClient.gameRenderer.getMainCamera();
+        final Camera camera = gameClient.gameRenderer.mainCamera();
 
         final BlockPos cameraPos = camera.blockPosition();
         final BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();

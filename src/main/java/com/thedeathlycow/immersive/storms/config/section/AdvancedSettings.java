@@ -25,11 +25,13 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.attribute.EnvironmentAttributeMap;
 import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.attribute.modifier.ColorModifier;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
+import org.joml.Vector3f;
 
 import java.lang.reflect.Type;
 import java.nio.file.Path;
@@ -77,10 +79,10 @@ public class AdvancedSettings {
 
     private static final float LIGHT_FOG = 128f / 1024f;
     private static final float THICK_FOG = 64f / 1024f;
-    private static final int SANDSTORM_FOG_COLOR = 0xFF9C21;
-    private static final int RED_SANDSTORM_FOG_COLOR = 0xF75E05;
-    private static final int PINK_SANDSTORM_FOG_COLOR = 0xE9A481;
-    private static final int BLIZZARD_FOG_COLOR = 0xFFFFFF;
+    private static final Vector3f SANDSTORM_FOG_COLOR = ARGB.vector3fFromRGB24(0xFF9C21);
+    private static final Vector3f RED_SANDSTORM_FOG_COLOR = ARGB.vector3fFromRGB24(0xF75E05);
+    private static final Vector3f PINK_SANDSTORM_FOG_COLOR = ARGB.vector3fFromRGB24(0xE9A481);
+    private static final Vector3f BLIZZARD_FOG_COLOR = ARGB.vector3fFromRGB24(0xFFFFFF);
 
     @Translate.Name("Use Default Only")
     @SerialEntry(

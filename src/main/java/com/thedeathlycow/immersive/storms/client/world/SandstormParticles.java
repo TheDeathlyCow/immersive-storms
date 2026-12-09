@@ -13,6 +13,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.BiomeResolver;
 import net.minecraft.world.level.levelgen.Heightmap;
 import org.joml.Vector3f;
 
@@ -39,7 +40,7 @@ public final class SandstormParticles implements ISClientTickEvents.EndLevel {
         }
 
         final Minecraft gameClient = Minecraft.getInstance();
-        final Camera camera = gameClient.gameRenderer.getMainCamera();
+        final Camera camera = gameClient.gameRenderer.mainCamera();
 
         // main particle loop
         final BlockPos cameraPos = camera.blockPosition();
@@ -66,7 +67,7 @@ public final class SandstormParticles implements ISClientTickEvents.EndLevel {
     }
 
     private static void addParticle(ClientLevel level, ParticleOptions particle, BlockPos pos, float rarity) {
-        Holder<Biome> biome = level.getBiomeManager().getNoiseBiomeAtPosition(pos);
+        Holder<Biome> biome = level.getBiome(pos);
 
         RandomSource random = level.getRandom();
 

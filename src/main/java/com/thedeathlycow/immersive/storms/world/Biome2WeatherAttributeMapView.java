@@ -4,13 +4,15 @@ import com.thedeathlycow.immersive.storms.config.data.WeatherBasedAttributes;
 import com.thedeathlycow.immersive.storms.config.section.AdvancedSettings;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.util.Mth;
 import net.minecraft.world.attribute.EnvironmentAttribute;
 import net.minecraft.world.attribute.EnvironmentAttributeMap;
 import net.minecraft.world.attribute.EnvironmentAttributeSystem;
 import net.minecraft.world.attribute.WeatherAttributes;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.BiomeManager;
+import net.minecraft.world.level.biome.BiomeResolver;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
 public interface Biome2WeatherAttributeMapView {
@@ -51,7 +53,7 @@ public interface Biome2WeatherAttributeMapView {
             final HolderLookup<EnvironmentAttribute<?>> attributes,
             final WeatherAttributes.WeatherAccess weatherAccess,
             final AttributeAccess attributeAccess,
-            final BiomeManager biomeManager
+            final BiomeResolver biomeManager
     ) {
         attributes.listElements().forEach(attribute -> addBiomeLayerForAttribute(
                 builder,
@@ -67,14 +69,14 @@ public interface Biome2WeatherAttributeMapView {
             final EnvironmentAttribute<Value> attribute,
             final AttributeAccess attributeAccess,
             final WeatherAttributes.WeatherAccess weatherAccess,
-            final BiomeManager biomeManager
+            final BiomeResolver biomeResolver
     ) {
         builder.addPositionalLayer(attribute, (result, pos, biomeWeights) -> {
             if (biomeWeights != null && attribute.isSpatiallyInterpolated()) {
                 return biomeWeights.applyAttributeLayer(attribute, result);
             }
 
-            Holder<Biome> biome = biomeManager.getNoiseBiomeAtPosition(pos.x, pos.y, pos.z);
+            Holder<Biome> biome = getBiome(biomeResolver, pos);
             WeatherBasedAttributes weatherData = attributeAccess.getWeatherAttributes(biome.value());
 
             EnvironmentAttributeMap.Entry<Value, ?> clearValue = weatherData.clear().get(attribute);
@@ -100,6 +102,9 @@ public interface Biome2WeatherAttributeMapView {
         });
     }
 
+    private static Holder<Biome> getBiome(BiomeResolver biomeResolver, Vec3 pos) {
+        return biomeResolver.getBiome(Mth.floor(pos.x), Mth.floor(pos.y), Mth.floor(pos.z));
+    }
 
     public interface AttributeAccess {
         static AttributeAccess from(Level level) {

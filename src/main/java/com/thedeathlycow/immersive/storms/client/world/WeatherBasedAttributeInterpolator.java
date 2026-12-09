@@ -5,6 +5,7 @@ import com.thedeathlycow.immersive.storms.config.data.WeatherCondition;
 import com.thedeathlycow.immersive.storms.world.Biome2WeatherAttributeMapView;
 import it.unimi.dsi.fastutil.objects.Reference2ObjectOpenHashMap;
 import net.minecraft.core.Holder;
+import net.minecraft.util.Mth;
 import net.minecraft.world.attribute.EnvironmentAttribute;
 import net.minecraft.world.attribute.EnvironmentAttributeMap;
 import net.minecraft.world.attribute.SpatialAttributeInterpolator;
@@ -159,7 +160,7 @@ public final class WeatherBasedAttributeInterpolator {
                 return this.interpolator.applyAttributeLayer(attribute, defaultValue);
             }
 
-            Holder<Biome> biome = level.getBiomeManager().getNoiseBiomeAtPosition(position.x(), position.y(), position.z());
+            Holder<Biome> biome = level.getBiome(Mth.floor(position.x), Mth.floor(position.y), Mth.floor(position.z));
             WeatherBasedAttributes weatherData = attributeMap.getWeatherAttributes(biome.value());
 
             return weatherData.forCondition(this.condition).applyModifier(attribute, defaultValue);

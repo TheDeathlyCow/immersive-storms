@@ -9,21 +9,22 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(EnvironmentAttributeSystem.class)
+@Mixin(EnvironmentAttributeSystem.Builder.class)
 public class EnvironmentAttributeSystemMixin {
     @Inject(
-            method = "addDefaultLayers",
+            method = "addDynamicLayers",
             at = @At("TAIL")
     )
-    private static void injectWeatherLayers(EnvironmentAttributeSystem.Builder builder, Level level, CallbackInfo ci) {
+    private void injectWeatherLayers(Level level, CallbackInfoReturnable<EnvironmentAttributeSystem.Builder> cir) {
         if (level.canHaveWeather()) {
             Biome2WeatherAttributeMapView.addDefaultLayers(
-                    builder,
+                    (EnvironmentAttributeSystem.Builder) (Object) this,
                     level.registryAccess().lookupOrThrow(Registries.ENVIRONMENT_ATTRIBUTE),
                     WeatherAttributes.WeatherAccess.from(level),
                     Biome2WeatherAttributeMapView.AttributeAccess.from(level),
-                    level.getBiomeManager()
+                    level
             );
         }
     }

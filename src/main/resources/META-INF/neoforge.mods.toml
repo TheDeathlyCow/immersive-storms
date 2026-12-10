@@ -1,6 +1,6 @@
 modLoader = "javafml"
 loaderVersion = "[2,)"
-license = "MIT"
+license = "LGPL-3.0"
 issueTrackerURL = "https://github.com/TheDeathlycow/immersive-storms/issues"
 
 [[mods]]
@@ -25,7 +25,7 @@ config = "immersive-storms.client.mixins.json"
 [[dependencies.immersive_storms]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.1,26.2)"
+versionRange = "[26.4,26.5)"
 ordering = "NONE"
 side = "BOTH"
 

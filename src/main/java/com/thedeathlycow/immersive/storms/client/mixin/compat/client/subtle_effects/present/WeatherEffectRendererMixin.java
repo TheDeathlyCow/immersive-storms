@@ -7,7 +7,7 @@ import com.llamalad7.mixinextras.sugar.ref.LocalBooleanRef;
 import com.thedeathlycow.immersive.storms.ImmersiveStorms;
 import com.thedeathlycow.immersive.storms.client.world.BlackRainEffect;
 import einstein.subtle_effects.init.ModRenderStateAttachmentKeys;
-import einstein.subtle_effects.util.RenderStateAttachmentAccessor;
+import einstein.subtle_effects.util.accesssors.RenderStateAttachmentAccessor;
 import net.minecraft.client.renderer.WeatherEffectRenderer;
 import net.minecraft.util.RandomSource;
 import org.joml.Vector3f;
@@ -22,23 +22,23 @@ public class WeatherEffectRendererMixin {
             method = "extractRenderState",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/renderer/WeatherEffectRenderer;createRainColumnInstance(Lnet/minecraft/util/RandomSource;IIIIIIF)Lnet/minecraft/client/renderer/WeatherEffectRenderer$ColumnInstance;"
+                    target = "Lnet/minecraft/client/renderer/WeatherEffectRenderer;createRainColumnInstance(Lnet/minecraft/util/RandomSource;JIIIIIF)Lnet/minecraft/client/renderer/WeatherEffectRenderer$ColumnInstance;"
             )
     )
     private WeatherEffectRenderer.ColumnInstance makeRainBlackWithSubtleEffects(
             WeatherEffectRenderer instance,
             RandomSource random,
-            int ticks,
+            long ticks,
             int x,
             int bottomY,
             int topY,
             int z,
             int lightCoords,
-            float partialTick,
+            float partialTicks,
             Operation<WeatherEffectRenderer.ColumnInstance> original,
             @Share(value = "is_black_rain", namespace = ImmersiveStorms.MOD_NAMESPACE) LocalBooleanRef isBlackRain
     ) {
-        WeatherEffectRenderer.ColumnInstance column = original.call(instance, random, ticks, x, bottomY, topY, z, lightCoords, partialTick);
+        WeatherEffectRenderer.ColumnInstance column = original.call(instance, random, ticks, x, bottomY, topY, z, lightCoords, partialTicks);
         RenderStateAttachmentAccessor state = ((RenderStateAttachmentAccessor) (Object) column);
 
         Vector3f color = state.subtleEffects$get(ModRenderStateAttachmentKeys.COLOR);

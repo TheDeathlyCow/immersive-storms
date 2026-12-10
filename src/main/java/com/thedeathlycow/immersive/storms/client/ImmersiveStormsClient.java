@@ -1,16 +1,16 @@
 package com.thedeathlycow.immersive.storms.client;
 
 import com.thedeathlycow.immersive.storms.ImmersiveStorms;
-import com.thedeathlycow.immersive.storms.config.Updater;
-import com.thedeathlycow.immersive.storms.config.section.GeneralSettings;
-import com.thedeathlycow.immersive.storms.config.section.SandstormSettings;
 import com.thedeathlycow.immersive.storms.client.particle.BlackWaterDropParticle;
-import com.thedeathlycow.immersive.storms.client.particle.ClientParticleHelper;
 import com.thedeathlycow.immersive.storms.client.particle.DustGrainParticle;
+import com.thedeathlycow.immersive.storms.client.particle.ParticleHelper;
 import com.thedeathlycow.immersive.storms.client.util.ISClientTickEvents;
 import com.thedeathlycow.immersive.storms.client.world.BiomeWindEffects;
 import com.thedeathlycow.immersive.storms.client.world.SandstormParticles;
 import com.thedeathlycow.immersive.storms.client.world.SandstormSounds;
+import com.thedeathlycow.immersive.storms.config.Updater;
+import com.thedeathlycow.immersive.storms.config.section.GeneralSettings;
+import com.thedeathlycow.immersive.storms.config.section.SandstormSettings;
 import com.thedeathlycow.immersive.storms.registry.ISParticleTypes;
 import dev.yumi.mc.core.api.ModContainer;
 import dev.yumi.mc.core.api.YumiMods;
@@ -36,9 +36,8 @@ public class ImmersiveStormsClient implements ClientModInitializer {
 
         ISClientTickEvents.END_LEVEL.register(new BiomeWindEffects());
 
-        ClientParticleHelper particleRegistry = ClientParticleHelper.getInstance();
-        particleRegistry.registerProvider(ISParticleTypes.DUST_GRAIN, DustGrainParticle.Provider::new);
-        particleRegistry.registerProvider(ISParticleTypes.BLACK_RAIN, BlackWaterDropParticle.Provider::new);
+        ParticleHelper.register(ISParticleTypes.DUST_GRAIN, DustGrainParticle.Provider::new);
+        ParticleHelper.register(ISParticleTypes.BLACK_RAIN, BlackWaterDropParticle.Provider::new);
     }
 
     public static GeneralSettings getConfig() {

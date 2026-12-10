@@ -40,7 +40,7 @@ public abstract class EnvironmentAttributeProbeMixin {
         this.immersiveStorms_extension.reset();
     }
 
-    @Inject(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/attribute/GaussianSampler;sample(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/attribute/GaussianSampler$Sampler;Lnet/minecraft/world/attribute/GaussianSampler$Accumulator;)V"))
+    @Inject(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/attribute/SpatialAttributeInterpolator;sampleBiomes(Lnet/minecraft/world/level/biome/BiomeResolver;Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/attribute/SpatialAttributeInterpolator;"))
     private void onTick(final Level level, final Vec3 position, CallbackInfo ci) {
         this.immersiveStorms_extension.tick(level, position);
     }

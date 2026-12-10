@@ -44,11 +44,11 @@
 	],
 	"accessWidener": "immersive-storms.classtweaker",
 	"depends": {
-		"fabricloader": ">=0.18.5",
-		"minecraft": "~26.1-",
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4-",
 		"java": ">=25",
-		"fabric-api": ">=0.145.1",
-		"yet_another_config_lib_v3": ">=3.9.1",
+		"fabric-api": ">=0.169.2",
+		"yet_another_config_lib_v3": ">=3.9.12",
 		"yumi_mc_core": ">=${yumi_version}"
 	},
 	"suggests": {

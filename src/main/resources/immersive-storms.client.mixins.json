@@ -6,6 +6,8 @@
         "AtmosphericFogEnvironmentMixin",
         "ClientLevelMixin",
         "ClientPacketListenerMixin",
+        "MutableSpriteSetAccessor",
+        "ParticleResourcesAccessor",
         "WeatherEffectRendererMixin",
         "WeatherRenderStateMixin"
     ],

@@ -109,6 +109,12 @@ dependencies {
 
 loom {
 	accessWidenerPath = file("src/main/resources/immersive-storms.classtweaker")
+
+	runs {
+		client {
+			getSystemProperties().put("MC_DEBUG_ENABLED", "true")
+		}
+	}
 }
 
 def resourceTargets = ["fabric.mod.json", "META-INF/neoforge.mods.toml", "META-INF/jarjar/metadata.json"]

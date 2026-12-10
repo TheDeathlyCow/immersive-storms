@@ -7,9 +7,6 @@ permissions:
 jobs:
   curseforge:
     runs-on: ubuntu-latest
-    container:
-      image: mcr.microsoft.com/openjdk/jdk:21-ubuntu
-      options: --user root
     steps:
       - name: checkout repository
         uses: actions/checkout@v4
@@ -39,9 +36,6 @@ jobs:
           CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
   modrinth:
     runs-on: ubuntu-latest
-    container:
-      image: mcr.microsoft.com/openjdk/jdk:21-ubuntu
-      options: --user root
     steps:
       - name: checkout repository
         uses: actions/checkout@v4

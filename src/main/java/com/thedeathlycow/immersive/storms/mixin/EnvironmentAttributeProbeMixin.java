@@ -50,22 +50,4 @@ public abstract class EnvironmentAttributeProbeMixin {
         Value baseValue = original.call(attribute, partialTicks);
         return this.immersiveStorms_extension.apply(attribute, partialTicks, baseValue);
     }
-
-    // instead of doing this in the normal tick method it is done here to save a little performance
-    @WrapMethod(method = "lambda$tick$0")
-    private void accumulate(double weight, Holder<Biome> biome, Operation<Void> original) {
-        original.call(weight, biome);
-        this.immersiveStorms_extension.sample(weight, biome);
-    }
-
-    @WrapOperation(method = "lambda$tick$0", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/attribute/SpatialAttributeInterpolator;accumulate(DLnet/minecraft/world/attribute/EnvironmentAttributeMap;)Lnet/minecraft/world/attribute/SpatialAttributeInterpolator;"))
-    private SpatialAttributeInterpolator applyModifiedMaps(
-            SpatialAttributeInterpolator instance,
-            double weight,
-            EnvironmentAttributeMap attributes,
-            Operation<SpatialAttributeInterpolator> original,
-            @Local(argsOnly = true) Holder<Biome> biomeHolder
-    ) {
-        return original.call(instance, weight, this.immersiveStorms_extension.getClearWeatherMap(biomeHolder.value(), attributes));
-    }
 }

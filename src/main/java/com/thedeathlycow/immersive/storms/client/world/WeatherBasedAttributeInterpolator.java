@@ -5,14 +5,15 @@ import com.thedeathlycow.immersive.storms.config.data.WeatherCondition;
 import com.thedeathlycow.immersive.storms.world.Biome2WeatherAttributeMapView;
 import it.unimi.dsi.fastutil.objects.Reference2ObjectOpenHashMap;
 import net.minecraft.core.Holder;
+import net.minecraft.core.QuartPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.attribute.EnvironmentAttribute;
 import net.minecraft.world.attribute.EnvironmentAttributeMap;
+import net.minecraft.world.attribute.GaussianSampler;
 import net.minecraft.world.attribute.SpatialAttributeInterpolator;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.phys.Vec3;
-import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -45,25 +46,21 @@ public final class WeatherBasedAttributeInterpolator {
 
         this.rainProbe.tick();
         this.thunderProbe.tick();
+
+        GaussianSampler.sample(position.scale(0.25), (quartX, quartY, quartZ, weight) -> {
+            Holder<Biome> biome = level.getBiome(QuartPos.toBlock(quartX) + 2, QuartPos.toBlock(quartY) + 2, QuartPos.toBlock(quartZ) + 2);
+            this.accumulate(weight, biome.value());
+        });
     }
 
-    public void sample(double weight, Holder<Biome> biome) {
+    private void accumulate(double weight, Biome biome) {
         if (this.attributeMap == null) {
             return;
         }
 
-        WeatherBasedAttributes data = this.attributeMap.getWeatherAttributes(biome.value());
+        WeatherBasedAttributes data = this.attributeMap.getWeatherAttributes(biome);
         this.rainProbe.accumulate(weight, data.rain());
         this.thunderProbe.accumulate(weight, data.thunder());
-    }
-
-    @NotNull
-    public EnvironmentAttributeMap getClearWeatherMap(Biome biome, EnvironmentAttributeMap baseAttributes) {
-        if (this.attributeMap == null) {
-            return baseAttributes;
-        }
-
-        return this.attributeMap.getClearWeatherMap(biome, baseAttributes);
     }
 
     public <Value> Value apply(final EnvironmentAttribute<Value> attribute, final float partialTicks, Value baseValue) {

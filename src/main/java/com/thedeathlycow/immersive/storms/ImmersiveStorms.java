@@ -13,10 +13,13 @@ import dev.yumi.commons.event.EventManager;
 import dev.yumi.mc.core.api.ModContainer;
 import dev.yumi.mc.core.api.YumiMods;
 import dev.yumi.mc.core.api.entrypoint.ModInitializer;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.permissions.PermissionProviderCheck;
 import net.minecraft.server.permissions.Permissions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -40,7 +43,7 @@ public class ImmersiveStorms implements ModInitializer {
 
         ISCommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) -> {
             var reloadConfig = literal("reload")
-                    .requires(src -> src.permissions().hasPermission(Permissions.COMMANDS_OWNER))
+                    .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_OWNERS))
                     .executes(ImmersiveStorms::reloadConfig);
 
             dispatcher.register(literal(MOD_ID).then(reloadConfig));

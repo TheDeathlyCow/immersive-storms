@@ -6,12 +6,16 @@
         "AtmosphericFogEnvironmentMixin",
         "ClientLevelMixin",
         "ClientPacketListenerMixin",
-        "MutableSpriteSetAccessor",
-        "ParticleResourcesAccessor",
         "WeatherEffectRendererMixin",
-        "WeatherRenderStateMixin"
+        "WeatherRenderStateMixin",
+        "accessor.BuiltInClientRegistriesAccessor",
+        "accessor.MutableSpriteSetAccessor",
+        "accessor.ParticleResourcesAccessor"
     ],
     "injectors": {
         "defaultRequire": 1
-    }
+    },
+    "mixins": [
+        "BuiltInRegistryBuilderMixin"
+    ]
 }

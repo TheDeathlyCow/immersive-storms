@@ -27,6 +27,9 @@
 			"com.thedeathlycow.immersive.storms.fabric.client.ImmersiveStormsFabricClient",
             "com.thedeathlycow.immersive.storms.client.ImmersiveStormsClient"
 		],
+		"immersive-storms:client_bootstrap_init": [
+			"com.thedeathlycow.immersive.storms.client.ImmersiveStormsClientBootstrap"
+		],
 		"modmenu": [
 			"com.thedeathlycow.immersive.storms.fabric.client.ImmersiveStormsModMenu"
 		]

@@ -1,4 +1,4 @@
-package com.thedeathlycow.immersive.storms.client.mixin.client;
+package com.thedeathlycow.immersive.storms.client.mixin.client.accessor;
 
 import net.minecraft.client.particle.ParticleResources;
 import org.apache.commons.lang3.NotImplementedException;

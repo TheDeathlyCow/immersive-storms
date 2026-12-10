@@ -51,3 +51,6 @@ value = "com.thedeathlycow.immersive.storms.ImmersiveStorms"
 
 [[modproperties.immersive_storms."yumi:entrypoints"."yumi:client_init"]]
 value = "com.thedeathlycow.immersive.storms.client.ImmersiveStormsClient"
+
+[[modproperties.immersive_storms."yumi:entrypoints"."immersive-storms:client_bootstrap_init"]]
+value = "com.thedeathlycow.immersive.storms.client.ImmersiveStormsClientBootstrap"

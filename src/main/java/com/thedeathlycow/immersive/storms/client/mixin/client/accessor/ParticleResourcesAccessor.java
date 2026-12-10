@@ -1,4 +1,4 @@
-package com.thedeathlycow.immersive.storms.client.mixin.client;
+package com.thedeathlycow.immersive.storms.client.mixin.client.accessor;
 
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.ParticleResources;

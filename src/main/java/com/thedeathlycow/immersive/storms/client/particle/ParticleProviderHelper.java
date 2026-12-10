@@ -1,7 +1,7 @@
 package com.thedeathlycow.immersive.storms.client.particle;
 
-import com.thedeathlycow.immersive.storms.client.mixin.client.MutableSpriteSetAccessor;
-import com.thedeathlycow.immersive.storms.client.mixin.client.ParticleResourcesAccessor;
+import com.thedeathlycow.immersive.storms.client.mixin.client.accessor.MutableSpriteSetAccessor;
+import com.thedeathlycow.immersive.storms.client.mixin.client.accessor.ParticleResourcesAccessor;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.particle.ParticleProvider;
@@ -14,7 +14,7 @@ import net.minecraft.resources.ResourceKey;
 
 import java.util.Objects;
 
-public final class ParticleHelper {
+public final class ParticleProviderHelper {
     public static <T extends ParticleOptions> void register(final ParticleType<T> type, final ParticleProvider<T> provider) {
         Registry.register(BuiltInClientRegistries.PARTICLE_PROVIDER, particleTypeKey(type), provider);
     }
@@ -33,7 +33,7 @@ public final class ParticleHelper {
         );
     }
 
-    private ParticleHelper() {
+    private ParticleProviderHelper() {
 
     }
 }

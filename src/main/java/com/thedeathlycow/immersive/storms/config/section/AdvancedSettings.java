@@ -73,16 +73,16 @@ public class AdvancedSettings {
 
     public static final StreamCodec<RegistryFriendlyByteBuf, AdvancedSettings> STREAM_CODEC = ByteBufCodecs.fromCodecWithRegistries(AdvancedSettings.NETWORK_CODEC);
 
-    /// Singleton instance of the default entries, allows me to edit the default values without needing to mess with
-    /// user config files.
-    private static final List<Entry> DEFAULT_ENTRIES = defaultPreset();
-
     private static final float LIGHT_FOG = 128f / 1024f;
     private static final float THICK_FOG = 64f / 1024f;
     private static final Vector3f SANDSTORM_FOG_COLOR = ARGB.vector3fFromRGB24(0xFF9C21);
     private static final Vector3f RED_SANDSTORM_FOG_COLOR = ARGB.vector3fFromRGB24(0xF75E05);
     private static final Vector3f PINK_SANDSTORM_FOG_COLOR = ARGB.vector3fFromRGB24(0xE9A481);
     private static final Vector3f BLIZZARD_FOG_COLOR = ARGB.vector3fFromRGB24(0xFFFFFF);
+
+    /// Singleton instance of the default entries, allows me to edit the default values without needing to mess with
+    /// user config files.
+    private static final List<Entry> DEFAULT_ENTRIES = defaultPreset();
 
     @Translate.Name("Use Default Only")
     @SerialEntry(

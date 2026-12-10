@@ -13,6 +13,8 @@ jobs:
     steps:
       - name: checkout repository
         uses: actions/checkout@v4
+        with:
+          lfs: 'true'
 
       - name: validate gradle wrapper
         uses: gradle/actions/wrapper-validation@v5
@@ -25,6 +27,8 @@ jobs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
 
       - name: make gradle wrapper executable
         run: chmod +x ./gradlew
@@ -41,6 +45,8 @@ jobs:
     steps:
       - name: checkout repository
         uses: actions/checkout@v4
+        with:
+          lfs: 'true'
 
       - name: validate gradle wrapper
         uses: gradle/actions/wrapper-validation@v5
@@ -53,6 +59,8 @@ jobs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
 
       - name: make gradle wrapper executable
         run: chmod +x ./gradlew

@@ -7,7 +7,7 @@ import com.llamalad7.mixinextras.sugar.ref.LocalBooleanRef;
 import com.thedeathlycow.immersive.storms.ImmersiveStorms;
 import com.thedeathlycow.immersive.storms.world.BlackRainEffect;
 import einstein.subtle_effects.init.ModRenderStateAttachmentKeys;
-import einstein.subtle_effects.util.RenderStateAttachmentAccessor;
+import einstein.subtle_effects.util.accesssors.RenderStateAttachmentAccessor;
 import net.minecraft.client.renderer.WeatherEffectRenderer;
 import net.minecraft.util.RandomSource;
 import org.joml.Vector3f;

@@ -8,10 +8,12 @@ on: [pull_request, push]
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       - name: checkout repository
         uses: actions/checkout@v4
+        with:
+          lfs: 'true'
 
       - name: validate gradle wrapper
         uses: gradle/actions/wrapper-validation@v5
@@ -24,6 +26,8 @@ jobs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
 
       - name: make gradle wrapper executable
         run: chmod +x ./gradlew
@@ -32,7 +36,7 @@ jobs:
         run: ./gradlew build
 
       - name: capture build artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: Artifacts
           path: build/libs/
